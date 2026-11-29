@@ -18,7 +18,7 @@ pkg update && pkg upgrade -y
 pkg install python git -y
 
 # Clone the repository
-git clone https://github.com/yourusername/shadow-hex.git
+git clone https://github.com/shadowhexreal99/shadow-hex-metadata.git
 cd shadow-hex
 
 # Install dependencies
