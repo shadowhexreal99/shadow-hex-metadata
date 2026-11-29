@@ -58,6 +58,7 @@ def extract_metadata(filepath):
     data = {
         "File Info": {
             "Filename": os.path.basename(filepath),
+            "Directory": os.path.abspath(filepath),
             "Format": img.format,
             "Mode": img.mode,
             "Size": f"{img.width}x{img.height}",
@@ -76,14 +77,16 @@ def extract_metadata(filepath):
         tag = TAGS.get(tag_id, tag_id)
         if tag == "GPSInfo":
             gps_data = {}
-            for gps_id, gps_val in value.items():
-                gps_tag = GPSTAGS.get(gps_id, gps_id)
-                gps_data[gps_tag] = str(gps_val)
-            data["GPS Data"] = gps_data
-            
-            coords = get_gps_coords(value)
-            if coords:
-                data["GPS Data"]["Decimal Coordinates"] = f"{coords[0]}, {coords[1]}"
+            # FIX: Check if value is a dict before calling .items()
+            if isinstance(value, dict):
+                for gps_id, gps_val in value.items():
+                    gps_tag = GPSTAGS.get(gps_id, gps_id)
+                    gps_data[gps_tag] = str(gps_val)
+                data["GPS Data"] = gps_data
+                
+                coords = get_gps_coords(value)
+                if coords:
+                    data["GPS Data"]["Decimal Coordinates"] = f"{coords[0]}, {coords[1]}"
         else:
             data["EXIF Data"][tag] = str(value)
             data["Raw Exif"][tag_id] = str(value)
