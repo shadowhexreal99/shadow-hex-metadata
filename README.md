@@ -23,8 +23,8 @@ pkg install python git -y
 
 **2. Clone the repository:**
 ```bash
-git clone https://github.com/yourusername/shadow-hex.git
-cd shadow-hex
+git clone https://github.com/shadowhexreal99/shadow-hex-metadata.git
+cd shadow-hex-metadata
 ```
 
 **3. Install dependencies:**
