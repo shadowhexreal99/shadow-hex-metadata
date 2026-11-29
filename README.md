@@ -19,7 +19,7 @@ pkg install python git -y
 
 # Clone the repository
 git clone https://github.com/shadowhexreal99/shadow-hex-metadata.git
-cd shadow-hex
+cd shadow-hex-metadata
 
 # Install dependencies
 pip install -r requirements.txt
